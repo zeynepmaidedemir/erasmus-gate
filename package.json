@@ -1,0 +1,36 @@
+{
+  "name": "erasmus-gate",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "vite --port 4620 --strictPort",
+    "typecheck": "tsc -p .",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview --port 4620 --strictPort",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/overpass": "6.0.1",
+    "@fontsource/overpass-mono": "6.0.1",
+    "@tensorpass/aiconnect": "0.1.30",
+    "@tensorpass/aiconnect-react": "0.1.30",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.6"
+  }
+}
