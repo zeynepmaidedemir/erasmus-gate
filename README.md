@@ -1,5 +1,7 @@
 # Erasmus Gate
 
+**Live: [erasmus-gate.vercel.app](https://erasmus-gate.vercel.app)**
+
 An airport departures board for students in Turkey who go on Erasmus+. The student tells the desk where they stand, and their own AI writes their next steps on a split-flap board. It runs on [AI Connect](https://github.com/tensorpass/aiconnect), so each visitor's own ChatGPT, Claude, Gemini or OpenRouter account answers, and the site holds no provider key.
 
 ## The board refuses rows without a source
