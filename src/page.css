@@ -63,7 +63,9 @@ form button { background: var(--ink); color: var(--bone); }
 .suggestions button { background: none; border-width: 1px; font-weight: 400; text-align: left; }
 .suggestions button:hover { background: var(--yellow); }
 .actions { display: flex; gap: 20px; margin-top: 16px; }
-.actions button { background: none; border: 0; padding: 8px 0; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.account { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; margin-top: 12px; font-size: .9375rem; }
+.account button:disabled { opacity: .5; cursor: default; }
+.actions button, .account button { background: none; border: 0; padding: 8px 0; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 
 .pass { background: #fff; border-radius: 10px; padding: 22px 24px; }
 .pass-title { font-weight: 800; }

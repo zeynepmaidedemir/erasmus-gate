@@ -42,3 +42,24 @@ for (const lang of ['en', 'tr'] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
+  test(`a connected visitor can change the account, ${name}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    // No request reaches the provider: the key is made up.
+    await page.route(/openrouter\.ai/, (route) => route.fulfill({ status: 200, json: { data: [] } }));
+    await page.addInitScript(() => {
+      if (!sessionStorage.getItem('seeded')) {
+        sessionStorage.setItem('seeded', '1');
+        localStorage.setItem('aiconnect:web-account', JSON.stringify({ account: 'openrouter', key: 'not-a-key' }));
+      }
+    });
+    await page.goto('/?lang=tr');
+    await expect(page.locator('.account')).toContainText('OpenRouter');
+    await page.screenshot({ path: `test-results/account-${name}.png`, fullPage: true });
+    await page.getByRole('button', { name: 'Yapay zekâyı değiştir' }).click();
+    await expect(page.getByRole('dialog').getByRole('button', { name: 'OpenRouter ile devam et' })).toBeVisible();
+    await expect(page.locator('.account')).toHaveCount(0);
+    await page.screenshot({ path: `test-results/change-${name}.png` });
+  });
+}

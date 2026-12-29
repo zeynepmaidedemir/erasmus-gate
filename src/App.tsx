@@ -3,7 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import type { FormEvent } from 'react';
 import { isToolError } from '@tensorpass/aiconnect';
-import { ConnectButton, useAiChat } from '@tensorpass/aiconnect-react';
+import { ConnectButton, useAiChat, useAiConnect } from '@tensorpass/aiconnect-react';
 import { Answer } from './Answer.tsx';
 import { Board } from './Board.tsx';
 import { COPY, systemFor } from './copy.ts';
@@ -38,6 +38,28 @@ function Pass({ state: { trip, score }, copy }: { state: DeskState; copy: Copy }
         ) : <p className="small">{copy.noScore}</p>}
       </div>
     </section>
+  );
+}
+
+// The account that answers, and the way to another one. The connect button leaves once an account is connected, so an
+// account that ran out of credit would otherwise hold the page.
+function Account({ copy, busy }: { copy: Copy; busy: boolean }) {
+  const { client, state, openPicker } = useAiConnect();
+  if (state.status !== 'connected') {
+    return null;
+  }
+  const change = async () => {
+    await client.disconnect();
+    // With both the wallet and a web account signed in, the other one answers now.
+    if (client.state.status !== 'connected') {
+      openPicker();
+    }
+  };
+  return (
+    <p className="account">
+      <span>{copy.answersWith} <b>{state.providerName}</b></span>
+      <button type="button" disabled={busy} onClick={() => void change()}>{copy.changeAi}</button>
+    </p>
   );
 }
 
@@ -113,6 +135,7 @@ export function App({ lang, onLang }: { lang: Lang; onLang: (lang: Lang) => void
             ) : (
               <div className="connect"><p>{copy.connectLine}</p><ConnectButton /></div>
             )}
+            <Account copy={copy} busy={busy} />
             {free?.left ? <p className="small">{copy.freeLeft} {free.left}</p> : null}
             {answering && turns.length === 0 ? (
               <ul className="suggestions">{copy.suggestions.map((text) => (
